@@ -1,0 +1,74 @@
+{
+  "id": "apick-exchange-rate-report",
+  "bin": "exchange-rate-report",
+  "title": "월평균 환율 리포트",
+  "description": "월·통화를 지정해 원화 기준 월평균·연평균 환율 표를 만듭니다. 정산·결산 환산에 씁니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "month",
+      "help": "기준월 YYYY-MM",
+      "normalize": "ym7"
+    },
+    {
+      "name": "currency",
+      "help": "통화 코드(쉼표 구분)",
+      "default": "USD,JPY,EUR"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/exchange_rate",
+      "params": {
+        "month": "{opt.month}",
+        "currency": "{opt.currency}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "기준월",
+      "path": [
+        "month"
+      ],
+      "scope": "root"
+    },
+    {
+      "name": "통화",
+      "path": [
+        "currency"
+      ]
+    },
+    {
+      "name": "단위",
+      "path": [
+        "unit"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "월평균",
+      "path": [
+        "monthly_average"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "연평균",
+      "path": [
+        "yearly_average"
+      ],
+      "fmt": "won"
+    }
+  ],
+  "rows": {
+    "path": [
+      "rates"
+    ]
+  },
+  "noInputColumn": true
+}

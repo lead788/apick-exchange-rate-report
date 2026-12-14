@@ -1,0 +1,59 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "month": "2026-09",
+    "currency": "USD,JPY"
+  },
+  "mock": {
+    "/rest/exchange_rate": {
+      "month": "2026-09",
+      "base_currency": "KRW",
+      "rates": [
+        {
+          "currency": "USD",
+          "unit": 1,
+          "monthly_average": 1359,
+          "yearly_average": 1463.25
+        },
+        {
+          "currency": "JPY",
+          "unit": 100,
+          "monthly_average": 869.52,
+          "yearly_average": 922.42
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "통화": "USD",
+    "월평균": "1,359",
+    "기준월": "2026-09"
+  },
+  "expectedRows": [
+    {
+      "기준월": "2026-09",
+      "통화": "USD",
+      "단위": 1,
+      "월평균": "1,359",
+      "연평균": "1,463.25",
+      "처리상태": "완료"
+    },
+    {
+      "기준월": "2026-09",
+      "통화": "JPY",
+      "단위": 100,
+      "월평균": "869.52",
+      "연평균": "922.42",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/exchange_rate"
+  ],
+  "expectedFirstParams": {
+    "month": "2026-09",
+    "currency": "USD,JPY"
+  }
+}
